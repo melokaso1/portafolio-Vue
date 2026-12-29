@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mountApp } from './helpers'
 import * as projectData from '@/data/projects'
 import { otherWork, projects } from '@/data/projects'
+import { shortTitle } from '@/components/projects/projectArt'
 
 const BLOCKED_REPOS = [
   'sonet-automatizacion-demo',
@@ -14,7 +15,10 @@ const BROKEN_DEMOS = ['nexusodonto.chatcampuslands.com', 'luxtime-luxury.netlify
 describe('datos de proyectos', () => {
   it('mantiene el orden acordado', () => {
     expect(projects.map((p) => p.id)).toEqual([
+      'g2-inspecciones',
+      'proyecto-clasificado',
       'nodux',
+      'grupo-vantor',
       'nexus-odonto-api',
       'nexus-odonto-chatbot',
       'healtlab',
@@ -35,7 +39,7 @@ describe('datos de proyectos', () => {
   })
 
   it('cada proyecto es un caso de estudio y no inventa resultados vacíos', () => {
-    for (const p of projects) {
+    for (const p of projects.filter((p) => p.id !== 'proyecto-clasificado')) {
       // `problem` es opcional: si no está confirmado se omite (no se muestra un TODO).
       if (p.problem !== undefined) expect(p.problem.trim().length).toBeGreaterThan(0)
       expect(p.summary.length).toBeGreaterThan(0)
@@ -65,10 +69,29 @@ describe('datos de proyectos', () => {
     expect(JSON.stringify(projectData)).not.toMatch(/código es privado/)
   })
 
-  it('Nodux va primero y no tiene enlaces (proyecto privado)', () => {
-    const nodux = projects[0]
+  it('G2 Inspecciones va primero y, junto con Nodux, no tiene enlaces (proyectos privados)', () => {
+    const g2 = projects[0]
+    const nodux = projects.find((p) => p.id === 'nodux')
+    expect(g2?.id).toBe('g2-inspecciones')
+    expect(g2?.links).toEqual([])
     expect(nodux?.id).toBe('nodux')
     expect(nodux?.links).toEqual([])
+  })
+
+  it('El proyecto clasificado muestra solo un adelanto, sin stack ni enlaces', () => {
+    expect(projects[1]).toEqual({
+      id: 'proyecto-clasificado',
+      title: 'Algo se está construyendo…',
+      summary: 'Próximamente',
+      highlights: [],
+      tech: [],
+      links: [],
+    })
+  })
+
+  it('Grupo Vantor enlaza a su sitio', () => {
+    const vantor = projects.find((p) => p.id === 'grupo-vantor')
+    expect(vantor?.links).toEqual([{ label: 'Ver sitio', url: 'https://grupovantor.co' }])
   })
 
   it('hay entre 2 y 3 casos destacados', () => {
@@ -80,14 +103,11 @@ describe('datos de proyectos', () => {
 
 describe('sección de proyectos', () => {
   it('muestra todos los proyectos en el orden acordado', () => {
-    const text = mountApp().find('#projects').text()
-    let last = -1
-    for (const p of projects) {
-      const title = p.title.replace(/\s*\(.*\)\s*$/, '')
-      const at = text.indexOf(title)
-      expect(at, title).toBeGreaterThan(last)
-      last = at
-    }
+    const slides = mountApp().findAll('#projects [aria-roledescription="diapositiva"]')
+    projects.forEach((p, i) => {
+      const title = shortTitle(p.title)
+      expect(slides[i]!.attributes('aria-label')).toBe(String(title) + ', ' + String(i + 1) + ' de ' + String(projects.length))
+    })
   })
 
   it('no muestra marcadores pendientes', () => {
