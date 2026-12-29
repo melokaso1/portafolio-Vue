@@ -25,6 +25,8 @@ const cards = projects.map((p) => ({
   detailTech: ['g2-inspecciones', 'nodux', 'grupo-vantor'].includes(p.id) ? p.tech : p.tech.slice(0, 3),
   clasificado: p.id === 'proyecto-clasificado',
   caption: p.id === 'proyecto-clasificado' ? p.summary : captionLine(p.problem, p.summary),
+  metrics: p.metrics ?? [],
+  metricsNote: p.metricsNote,
   links: p.links,
 }))
 
@@ -84,6 +86,15 @@ const step = (d: number) => carousel.value?.stepBy(d)
         <h3 class="font-display text-[22px] font-semibold text-ink md:text-[26px]">{{ current.title }}</h3>
         <p v-if="current.clasificado" class="mt-1.5 font-mono text-xs text-muted">{{ current.caption }}</p>
         <p v-else class="mt-1.5 text-[15px] text-muted">{{ current.caption }}</p>
+        <div v-if="current.metrics.length" class="mt-4">
+          <dl class="grid gap-2" :class="current.metrics.length === 3 ? 'grid-cols-3' : 'grid-cols-2 md:grid-cols-4'">
+            <div v-for="m in current.metrics" :key="m.label" class="flex min-w-0 flex-col-reverse items-center justify-center rounded-lg border border-line bg-surface px-2 py-3">
+              <dt class="mt-1 text-[12px] leading-snug text-muted">{{ m.label }}</dt>
+              <dd class="font-display text-[22px] font-semibold leading-none text-ink">{{ m.value }}</dd>
+            </div>
+          </dl>
+          <p v-if="current.metricsNote" class="mt-2 text-[12px] leading-snug text-muted">{{ current.metricsNote }}</p>
+        </div>
         <div v-if="current.detailTech.length" class="mt-3.5 flex flex-wrap justify-center gap-1.5">
           <span v-for="t in current.detailTech" :key="t" class="chip">{{ t }}</span>
         </div>

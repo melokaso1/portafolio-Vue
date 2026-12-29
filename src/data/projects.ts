@@ -18,9 +18,16 @@ export const projects: Project[] = [
     title: 'G2 Inspecciones · ESSA',
     context: 'Proyecto privado · Líder de equipo',
     summary:
-      'Lideré en ESSA el equipo que construyó el sistema de inspecciones de seguridad industrial, con una app Android que captura inspecciones sin conexión (fotos, firmas y sincronización) y una web para validación y subsanaciones.',
+      'Lidero en ESSA el desarrollo de la migración a .NET del sistema de inspecciones de seguridad industrial, con una app Android sin conexión y una aplicación web.',
     highlights: [],
-    tech: ['C#', '.NET 10', 'Avalonia', 'Oracle'],
+    metrics: [
+      { value: '5', label: 'desarrolladores en el equipo que lidero' },
+      { value: '180', label: 'tareas' },
+      { value: '+240', label: 'pull requests' },
+      { value: '~2.700', label: 'pruebas automatizadas' },
+    ],
+    metricsNote: 'Las pruebas se dividen en 1.130 de backend y 1.557 de frontend.',
+    tech: ['C#', '.NET 10', 'Avalonia', 'Android sin conexión', 'Web'],
     links: [],
   },
   {
@@ -37,8 +44,13 @@ export const projects: Project[] = [
     context: 'Proyecto privado · Líder de equipo',
     featured: true,
     summary:
-      'Lideré en ESSA el desarrollo y la infraestructura de la plataforma de gestión de proyectos y sprints que usan sus equipos, una aplicación web en Vue con un backend en C# y .NET.',
+      'Lidero en ESSA el desarrollo y la infraestructura (servidor, Docker y CI) de la plataforma de gestión de proyectos y sprints donde trabajan sus equipos de desarrollo.',
     highlights: [],
+    metrics: [
+      { value: '9', label: 'proyectos de ESSA gestionados' },
+      { value: '+960', label: 'actividades' },
+      { value: '7', label: 'sprints' },
+    ],
     tech: ['C#', '.NET', 'Vue', 'PostgreSQL', 'Docker'],
     // Sin enlaces: el proyecto es privado.
     links: [],
