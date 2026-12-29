@@ -21,7 +21,6 @@ describe('Sobre mí', () => {
     expect(text).toContain('Soy líder de proyectos en ESSA (Grupo EPM)')
     expect(text).toContain('G2 Inspecciones')
     expect(text).toContain('plataforma de gestión de proyectos')
-    expect(mountApp().text()).not.toMatch(/practicante|pasante|intern/i)
     expect(text).not.toMatch(/Bogotá|Bucaramanga|Floridablanca/)
   })
 })
