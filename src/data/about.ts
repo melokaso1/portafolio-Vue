@@ -1,6 +1,7 @@
-/** "Sobre mí" en 3 líneas. */
+/** "Sobre mí". */
 export const aboutParagraphs: string[] = [
   'Soy desarrollador backend con 1.5 años de experiencia construyendo APIs y sistemas en C# y .NET.',
+  'Actualmente practicante de desarrollo de software en ESSA (Grupo EPM).',
   'Soy de Bogotá y vivo en Bucaramanga.',
   'Lidero el equipo de desarrollo de Nodux, documento lo que construyo y dejo los sistemas fáciles de mantener y de correr con Docker.',
 ]

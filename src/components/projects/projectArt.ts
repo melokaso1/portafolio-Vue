@@ -1,6 +1,8 @@
 /** Monograma corto por proyecto (como en el Figma v2). */
 export const monograms: Record<string, string> = {
+  'g2-inspecciones': 'G2',
   nodux: 'N',
+  'grupo-vantor': 'GV',
   'nexus-odonto-api': 'NX',
   'nexus-odonto-chatbot': 'AI',
   healtlab: 'HL',
