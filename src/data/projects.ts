@@ -18,7 +18,7 @@ export const projects: Project[] = [
     title: 'G2 Inspecciones · ESSA',
     context: 'Proyecto privado · Líder de equipo',
     summary:
-      'Lidero el equipo que construye el sistema de inspecciones de seguridad industrial de ESSA, con una app Android que captura inspecciones sin conexión (fotos, firmas y sincronización) y una web para validación y subsanaciones.',
+      'Lideré en ESSA el equipo que construyó el sistema de inspecciones de seguridad industrial, con una app Android que captura inspecciones sin conexión (fotos, firmas y sincronización) y una web para validación y subsanaciones.',
     highlights: [],
     tech: ['C#', '.NET 10', 'Avalonia', 'Oracle'],
     links: [],
@@ -34,10 +34,10 @@ export const projects: Project[] = [
   {
     id: 'nodux',
     title: 'Nodux',
-    context: 'Producto privado · Líder de equipo',
+    context: 'Proyecto privado · Líder de equipo',
     featured: true,
     summary:
-      'Plataforma de gestión de proyectos y sprints que usan los equipos de ESSA; lidero su desarrollo y su infraestructura.',
+      'Lideré en ESSA el desarrollo y la infraestructura de la plataforma de gestión de proyectos y sprints que usan sus equipos, una aplicación web en Vue con un backend en C# y .NET.',
     highlights: [],
     tech: ['C#', '.NET', 'Vue', 'PostgreSQL', 'Docker'],
     // Sin enlaces: el proyecto es privado.

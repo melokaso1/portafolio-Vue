@@ -1,9 +1,15 @@
 /** "Sobre mí". */
 export const aboutParagraphs: string[] = [
   'Soy desarrollador backend con 1.5 años de experiencia construyendo APIs y sistemas en C# y .NET.',
-  'Actualmente practicante de desarrollo de software en ESSA (Grupo EPM).',
+  'Soy líder de proyectos en ESSA (Grupo EPM), donde he liderado los siguientes proyectos:',
   'Soy de Bogotá y vivo en Bucaramanga.',
-  'Lidero el equipo de desarrollo de Nodux, documento lo que construyo y dejo los sistemas fáciles de mantener y de correr con Docker.',
+  'Documento lo que construyo y dejo los sistemas fáciles de mantener y de correr con Docker.',
+]
+
+/** Proyectos liderados en ESSA. Agrega aquí los nuevos proyectos. */
+export const aboutProjects: { name: string; description: string }[] = [
+  { name: 'G2 Inspecciones', description: 'sistema de inspecciones de seguridad industrial' },
+  { name: 'Nodux', description: 'plataforma de gestión de proyectos' },
 ]
 
 /**
