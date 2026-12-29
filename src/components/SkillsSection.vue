@@ -52,15 +52,15 @@ const spot = (e: PointerEvent) => {
           <div>
             <ul class="mt-6 grid grid-cols-2 lg:mt-0 gap-px overflow-hidden rounded-[14px] border border-line bg-line">
               <li
-                v-for="(item, i) in coreStack"
+                v-for="item in coreStack"
                 :key="item.name"
                 class="tile relative bg-surface p-4 lg:p-6"
-                :class="coreStack.length % 2 === 1 && i === coreStack.length - 1 ? 'col-span-2' : ''"
+                :class="['Auth', 'Frontend'].includes(item.name) ? 'col-span-2' : ''"
                 @pointerenter="enter"
                 @pointermove="spot"
               >
                 <p class="font-display text-[19px] font-semibold text-ink lg:text-[22px]">{{ item.name }}</p>
-                <p class="mt-1.5 text-[13.5px] text-muted [overflow-wrap:anywhere]" :class="['Auth', 'Frontend'].includes(item.name) ? 'block' : 'hidden sm:block'">{{ item.detail }}</p>
+                <p class="mt-1.5 text-[13.5px] text-muted [overflow-wrap:break-word]" :class="['Auth', 'Frontend'].includes(item.name) ? 'block' : 'hidden sm:block'">{{ item.detail }}</p>
               </li>
             </ul>
 
