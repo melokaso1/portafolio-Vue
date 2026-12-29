@@ -6,6 +6,7 @@ export const coreStack: { name: string; detail: string }[] = [
   { name: 'SQL', detail: 'PostgreSQL, Oracle, MySQL' },
   { name: 'Docker', detail: 'Entornos locales y despliegue' },
   { name: 'Git', detail: 'GitHub, pull requests y revisión de código' },
+  { name: 'Auth', detail: 'JWT con roles, cookies HttpOnly/Secure/SameSite, hash Argon2id, renovación de sesión' },
 ]
 
 /** Lo que estoy aprendiendo ahora. */
