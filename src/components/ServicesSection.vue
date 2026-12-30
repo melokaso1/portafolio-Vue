@@ -39,6 +39,7 @@ const open = ref<string | null>(services[0]?.id ?? null)
             <AccordionContent unstyled class="svc-panel" :pt="{ transition: { name: 'svc' } }">
               <div class="svc-body pb-6 pl-10 pr-4 lg:pl-[60px]">
                 <p class="max-w-[640px] text-base leading-relaxed text-muted">{{ service.description }}</p>
+                <p v-if="service.id === 'diseno-frontend'" class="mt-2 text-sm text-muted lg:hidden">Ejemplos: {{ service.examples.join(' · ') }}</p>
                 <a :href="hero.primaryCta.href" class="link mt-3 inline-block text-sm">{{ hero.primaryCta.label }} <span aria-hidden="true">→</span></a>
               </div>
             </AccordionContent>

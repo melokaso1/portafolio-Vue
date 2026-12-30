@@ -19,6 +19,9 @@ export interface Project {
   tech: string[]
   /** Resultado real. Se omite si no está confirmado. */
   result?: string
+  /** Cifras del proyecto. */
+  metrics?: { value: string; label: string }[]
+  metricsNote?: string
   /** Solo enlaces públicos y revisados. Vacío = no se enlaza todavía. */
   links: ProjectLink[]
 }

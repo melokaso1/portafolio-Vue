@@ -1,8 +1,15 @@
-/** "Sobre mí" en 3 líneas. */
+/** "Sobre mí". */
 export const aboutParagraphs: string[] = [
-  'Soy desarrollador backend con 1.5 años de experiencia construyendo APIs y sistemas en C# y .NET.',
+  'Soy desarrollador backend con 6 meses de experiencia construyendo APIs y sistemas en C# y .NET.',
+  'Soy líder de proyectos en ESSA (Grupo EPM), donde lidero el desarrollo de estos proyectos:',
   'Soy de Bogotá y vivo en Bucaramanga.',
-  'Lidero el equipo de desarrollo de Nodux, documento lo que construyo y dejo los sistemas fáciles de mantener y de correr con Docker.',
+  'Documento lo que construyo y dejo los sistemas fáciles de mantener y de correr con Docker.',
+]
+
+/** Proyectos liderados en ESSA. Agrega aquí los nuevos proyectos. */
+export const aboutProjects: { name: string; description: string }[] = [
+  { name: 'G2 Inspecciones', description: 'migración a .NET del sistema de inspecciones de seguridad industrial, con un equipo de 5 desarrolladores' },
+  { name: 'Nodux', description: 'desarrollo e infraestructura de la plataforma de gestión de proyectos y sprints, con 9 proyectos gestionados' },
 ]
 
 /**
@@ -13,7 +20,7 @@ export const aboutShown: string[] = aboutParagraphs.filter((line) => !/Bogotá|B
 
 export const profileFacts: { key: string; value: string }[] = [
   { key: 'nombre', value: 'Alejandro' },
-  { key: 'experiencia', value: '1.5 años' },
+  { key: 'experiencia', value: '+6 meses' },
   { key: 'origen', value: 'Bogotá, CO' },
   { key: 'ubicación', value: 'Bucaramanga, CO' },
   { key: 'enfoque', value: 'Backend .NET' },

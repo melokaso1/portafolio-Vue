@@ -10,23 +10,60 @@ import type { OtherWork, Project } from '@/types'
  * - Solo enlaces a repos públicos y revisados. Sin credenciales ni valores de .env.
  * - `problem` y `result` se dejan sin definir hasta que Alejandro los confirme:
  *   el bloque se omite en pantalla (no se muestran TODO).
- * - El orden del arreglo es el orden en pantalla. Los `featured` van primero (Nodux primero).
+ * - El orden del arreglo es el orden en pantalla.
  */
 export const projects: Project[] = [
   {
+    id: 'g2-inspecciones',
+    title: 'G2 Inspecciones · ESSA',
+    context: 'Proyecto privado · Líder de equipo',
+    summary:
+      'Lidero en ESSA el desarrollo de la migración a .NET del sistema de inspecciones de seguridad industrial, con una app Android sin conexión y una aplicación web.',
+    highlights: [],
+    metrics: [
+      { value: '5', label: 'desarrolladores en el equipo que lidero' },
+      { value: '180', label: 'tareas' },
+      { value: '+240', label: 'pull requests' },
+      { value: '~2.700', label: 'pruebas automatizadas' },
+    ],
+    metricsNote: 'Las pruebas se dividen en 1.130 de backend y 1.557 de frontend.',
+    tech: ['C#', '.NET 10', 'Avalonia', 'Android sin conexión', 'Web'],
+    links: [],
+  },
+  {
+    id: 'proyecto-clasificado',
+    title: 'Algo se está construyendo…',
+    summary: 'Próximamente',
+    highlights: [],
+    tech: [],
+    links: [],
+  },
+  {
     id: 'nodux',
     title: 'Nodux',
-    context: 'Producto privado · Líder de equipo',
+    context: 'Proyecto privado · Líder de equipo',
     featured: true,
-    // Pendiente (Alejandro): el problema de negocio que resuelve Nodux, sin datos internos.
-    // Mientras no esté confirmado se omite el campo y el bloque no se muestra.
     summary:
-      'Lidero el equipo de desarrollo de un producto privado: planifico tareas, reviso pull requests y coordino el trabajo de frontend, backend, QA y DevOps.',
+      'Lidero en ESSA el desarrollo y la infraestructura (servidor, Docker y CI) de la plataforma de gestión de proyectos y sprints donde trabajan sus equipos de desarrollo.',
     highlights: [],
-    // Pendiente: confirmar el stack público de Nodux (el equipo trabaja el backend en .NET / C#).
-    tech: ['C#', '.NET'],
+    metrics: [
+      { value: '9', label: 'proyectos de ESSA gestionados' },
+      { value: '+960', label: 'actividades' },
+      { value: '7', label: 'sprints' },
+    ],
+    tech: ['C#', '.NET', 'Vue', 'PostgreSQL', 'Docker'],
     // Sin enlaces: el proyecto es privado.
     links: [],
+  },
+  {
+    id: 'grupo-vantor',
+    title: 'Grupo Vantor',
+    context: 'Sitio web corporativo',
+    summary:
+      'Sitio web corporativo de Grupo Vantor S.A.S., que presenta sus servicios financieros, inmobiliarios, logísticos y corporativos en Colombia.',
+    highlights: [],
+    tech: ['Vue', 'Tailwind CSS', 'Netlify'],
+    links: [{ label: 'Ver sitio', url: 'https://grupovantor.co' }],
   },
   {
     id: 'nexus-odonto-api',
