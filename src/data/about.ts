@@ -1,6 +1,6 @@
 /** "Sobre mí". */
 export const aboutParagraphs: string[] = [
-  'Soy desarrollador backend con 1.5 años de experiencia construyendo APIs y sistemas en C# y .NET.',
+  'Soy desarrollador backend con casi 2 años de experiencia construyendo APIs y sistemas en C# y .NET.',
   'Soy líder de proyectos en ESSA (Grupo EPM), donde lidero el desarrollo de estos proyectos:',
   'Soy de Bogotá y vivo en Bucaramanga.',
   'Documento lo que construyo y dejo los sistemas fáciles de mantener y de correr con Docker.',
@@ -20,7 +20,7 @@ export const aboutShown: string[] = aboutParagraphs.filter((line) => !/Bogotá|B
 
 export const profileFacts: { key: string; value: string }[] = [
   { key: 'nombre', value: 'Alejandro' },
-  { key: 'experiencia', value: '1.5 años' },
+  { key: 'experiencia', value: 'casi 2 años' },
   { key: 'origen', value: 'Bogotá, CO' },
   { key: 'ubicación', value: 'Bucaramanga, CO' },
   { key: 'enfoque', value: 'Backend .NET' },
