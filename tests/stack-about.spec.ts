@@ -16,7 +16,7 @@ describe('Sobre mí', () => {
   it('muestra la experiencia y omite la ubicación (profile.ts y about.ts se contradicen)', () => {
     expect(aboutParagraphs).toHaveLength(4)
     const text = mountApp().find('#about').text()
-    expect(text).toContain('casi 2 años')
+    expect(text).toContain('6 meses de experiencia')
     expect(text).toContain('Nodux')
     expect(text).toContain('Soy líder de proyectos en ESSA (Grupo EPM)')
     expect(text).toContain('G2 Inspecciones')
