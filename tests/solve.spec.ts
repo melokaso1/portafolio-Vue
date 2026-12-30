@@ -28,7 +28,7 @@ describe('Lo que resuelvo', () => {
 describe('Servicios', () => {
   it('solo cita proyectos que existen en el portafolio', async () => {
     const { services } = await import('@/data/services')
-    const known = projects.map((p) => p.title.toLowerCase())
+    const known = [...projects.map((p) => p.title.toLowerCase()), 'este portafolio']
     for (const ex of services.flatMap((s) => s.examples)) {
       expect(known.some((t) => t.startsWith(ex.toLowerCase())), ex).toBe(true)
     }

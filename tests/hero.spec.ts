@@ -5,7 +5,7 @@ describe('Hero', () => {
   it('muestra el nombre y el mensaje principal', () => {
     const hero = mountApp().find('#hero')
     expect(hero.find('#hero-title').text()).toContain(
-      'Desarrollador backend .NET que construye APIs sólidas para tu negocio',
+      'Desarrollador backend .NET que también diseña y construye el frontend',
     )
     expect(hero.text()).toContain('C# y ASP.NET Core, integraciones y bases de datos.')
     expect(hero.text()).toContain('Jhon Alejandro Escobar Lozada')

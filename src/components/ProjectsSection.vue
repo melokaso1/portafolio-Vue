@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import CircularCarousel from './react-bits/CircularCarousel.vue'
 import ProjectCard from './projects/ProjectCard.vue'
+import ProyectoClasificado from './projects/ProyectoClasificado.vue'
 import { captionLine, monograms, shortTitle } from './projects/projectArt'
 import { projects } from '@/data/projects'
 import { personalInfo } from '@/data/profile'
@@ -21,7 +22,11 @@ const cards = projects.map((p) => ({
   title: shortTitle(p.title),
   monogram: monograms[p.id] ?? p.title.slice(0, 2).toUpperCase(),
   tech: p.tech.slice(0, 3),
-  caption: captionLine(p.problem, p.summary),
+  detailTech: ['g2-inspecciones', 'nodux', 'grupo-vantor'].includes(p.id) ? p.tech : p.tech.slice(0, 3),
+  clasificado: p.id === 'proyecto-clasificado',
+  caption: p.id === 'proyecto-clasificado' ? p.summary : captionLine(p.problem, p.summary),
+  metrics: p.metrics ?? [],
+  metricsNote: p.metricsNote,
   links: p.links,
 }))
 
@@ -71,16 +76,27 @@ const step = (d: number) => carousel.value?.stepBy(d)
           @change="active = $event"
         >
           <template #item="{ item, index, active: isActive }">
-            <ProjectCard :monogram="cards[index]!.monogram" :title="item.title" :tech="cards[index]!.tech" :active="isActive" />
+            <ProyectoClasificado v-if="cards[index]!.clasificado" :active="isActive" />
+            <ProjectCard v-else :monogram="cards[index]!.monogram" :title="item.title" :tech="cards[index]!.tech" :active="isActive" />
           </template>
         </CircularCarousel>
       </div>
 
       <div class="mx-auto mt-2 max-w-[640px] text-center">
         <h3 class="font-display text-[22px] font-semibold text-ink md:text-[26px]">{{ current.title }}</h3>
-        <p class="mt-1.5 text-[15px] text-muted">{{ current.caption }}</p>
-        <div class="mt-3.5 flex flex-wrap justify-center gap-1.5">
-          <span v-for="t in current.tech" :key="t" class="chip">{{ t }}</span>
+        <p v-if="current.clasificado" class="mt-1.5 font-mono text-xs text-muted">{{ current.caption }}</p>
+        <p v-else class="mt-1.5 text-[15px] text-muted">{{ current.caption }}</p>
+        <div v-if="current.metrics.length" class="mt-4">
+          <dl class="grid gap-2" :class="current.metrics.length === 3 ? 'grid-cols-3' : 'grid-cols-2 md:grid-cols-4'">
+            <div v-for="m in current.metrics" :key="m.label" class="flex min-w-0 flex-col-reverse items-center justify-center rounded-lg border border-line bg-surface px-2 py-3">
+              <dt class="mt-1 text-[12px] leading-snug text-muted">{{ m.label }}</dt>
+              <dd class="font-display text-[22px] font-semibold leading-none text-ink">{{ m.value }}</dd>
+            </div>
+          </dl>
+          <p v-if="current.metricsNote" class="mt-2 text-[12px] leading-snug text-muted">{{ current.metricsNote }}</p>
+        </div>
+        <div v-if="current.detailTech.length" class="mt-3.5 flex flex-wrap justify-center gap-1.5">
+          <span v-for="t in current.detailTech" :key="t" class="chip">{{ t }}</span>
         </div>
         <div v-if="current.links.length" class="mt-3 flex flex-wrap justify-center gap-4">
           <a v-for="l in current.links" :key="l.url" :href="l.url" target="_blank" rel="noopener noreferrer" class="link text-sm">

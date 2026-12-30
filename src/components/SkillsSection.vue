@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import TechHeading from './TechHeading.vue'
 import { coreStack, learningNow, skillGroups } from '@/data/stack'
-import { aboutShown } from '@/data/about'
+import { aboutParagraphs, aboutProjects, aboutShown } from '@/data/about'
 
 /** Stack + Sobre mí en una sola sección (#skills contiene #about). Sin ubicación en pantalla. */
 const languages = skillGroups.find((g) => g.category === 'Idiomas')?.skills ?? []
@@ -33,15 +33,20 @@ const spot = (e: PointerEvent) => {
 
         <div class="lg:grid lg:grid-cols-[440px_minmax(0,1fr)] lg:items-start lg:gap-14">
           <div id="about" class="scroll-mt-24" aria-label="Sobre mí" role="group">
-            <p
-              v-for="(line, i) in aboutShown"
-              :key="line"
-              v-reveal="i * 80"
-              class="font-display leading-[1.4]"
-              :class="i === 0 ? 'text-[19px] text-ink lg:text-[21px]' : 'mt-3 text-base text-muted lg:text-[17px]'"
-            >
-              {{ line }}
-            </p>
+            <template v-for="(line, i) in aboutShown" :key="line">
+              <p
+                v-reveal="i * 80"
+                class="font-display leading-[1.4]"
+                :class="i === 0 ? 'text-[19px] text-ink lg:text-[21px]' : 'mt-3 text-base text-muted lg:text-[17px]'"
+              >
+                {{ line }}
+              </p>
+              <ul v-if="line === aboutParagraphs[1]" v-reveal="i * 80" class="mt-2 list-disc space-y-1 pl-5 font-display text-base leading-[1.4] text-muted lg:text-[17px]">
+                <li v-for="project in aboutProjects" :key="project.name">
+                  <span class="font-medium text-ink">{{ project.name }}</span>: {{ project.description }}
+                </li>
+              </ul>
+            </template>
           </div>
 
           <div>
@@ -50,11 +55,12 @@ const spot = (e: PointerEvent) => {
                 v-for="item in coreStack"
                 :key="item.name"
                 class="tile relative bg-surface p-4 lg:p-6"
+                :class="['Auth', 'Frontend'].includes(item.name) ? 'col-span-2' : ''"
                 @pointerenter="enter"
                 @pointermove="spot"
               >
                 <p class="font-display text-[19px] font-semibold text-ink lg:text-[22px]">{{ item.name }}</p>
-                <p class="mt-1.5 hidden text-[13.5px] text-muted sm:block">{{ item.detail }}</p>
+                <p class="mt-1.5 text-[13.5px] text-muted [overflow-wrap:break-word]" :class="['Auth', 'Frontend'].includes(item.name) ? 'block' : 'hidden sm:block'">{{ item.detail }}</p>
               </li>
             </ul>
 

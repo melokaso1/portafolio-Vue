@@ -12,7 +12,7 @@ export const solveItems: SolveItem[] = [
     id: 'apis',
     title: 'APIs que escalan',
     description:
-      'APIs REST en C# y ASP.NET Core con arquitectura limpia (hexagonal o Clean Architecture), EF Core, PostgreSQL y autenticación JWT con roles. Código ordenado que tu equipo puede mantener y crecer.',
+      'APIs REST en C# y ASP.NET Core con arquitectura limpia (hexagonal o Clean Architecture), EF Core, PostgreSQL, JWT con roles (sesiones con refresh token en cookie HttpOnly, Secure y SameSite) y hash Argon2id. Código ordenado que tu equipo puede mantener y crecer.',
     proof: ['NexusOdonto API', 'HealtLab'],
   },
   {

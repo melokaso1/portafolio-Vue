@@ -1,7 +1,7 @@
 /** Textos del hero (acordados con el equipo de negocio). */
 export const hero = {
   badge: 'Disponible para proyectos freelance y empleo',
-  title: 'Desarrollador backend .NET que construye APIs sólidas para tu negocio',
+  title: 'Desarrollador backend .NET que también diseña y construye el frontend',
   /** Rediseño v2: sin ubicación en pantalla mientras profile.ts y about.ts se contradigan. */
   subtitle: 'C# y ASP.NET Core, integraciones y bases de datos.',
   primaryCta: { label: 'Cuéntame tu proyecto', href: '#contact' },
